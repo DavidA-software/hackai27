@@ -8,7 +8,7 @@ type Hackathon = NonNullable<Awaited<ReturnType<typeof getHackathon>>>;
 type ApplicationRow = NonNullable<Awaited<ReturnType<typeof db.orm.public.HackerApplication.first>>>;
 type UserRow = NonNullable<Awaited<ReturnType<typeof findUser>>>;
 
-async function getHackathon() {
+export async function getHackathon() {
   const slug = process.env.HACKATHON_SLUG ?? "hackai-2027";
   const hackathon = await db.orm.public.Hackathon.where({ slug }).first();
   if (!hackathon) {
